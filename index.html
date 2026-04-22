@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyst Briefing Playbook — B2B SaaS CDP</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a2e;
+  --paper: #faf8f5;
+  --accent: #c44b2b;
+  --accent-light: #f4e4df;
+  --accent-dark: #8c2e16;
+  --muted: #6b6b7b;
+  --border: #e2dfd8;
+  --card: #ffffff;
+  --tag-bg: #eef0f4;
+  --green: #2d7a4f;
+  --green-light: #e6f4ec;
+  --amber: #b8860b;
+  --amber-light: #fdf6e3;
+  --red: #c44b2b;
+  --red-light: #fce8e3;
+  --blue: #2b5fc4;
+  --blue-light: #e3ecfc;
+  --purple: #6b4fa0;
+  --purple-light: #f0ebf8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.hero { padding: 64px 0 48px; border-bottom: 2px solid var(--ink); }
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(32px, 5vw, 54px); line-height: 1.1;
+  max-width: 840px; margin-bottom: 16px;
+}
+.hero-sub { font-size: 16px; color: var(--muted); max-width: 660px; }
+.hero-stat-row { display: flex; gap: 40px; margin-top: 32px; flex-wrap: wrap; }
+.hero-stat { display: flex; flex-direction: column; }
+.hero-stat strong { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--accent); }
+.hero-stat span { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.nav-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--paper); border-bottom: 1px solid var(--border);
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.nav-bar-inner { display: flex; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.nav-btn {
+  background: none; border: none; padding: 14px 16px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  color: var(--muted); cursor: pointer; white-space: nowrap;
+  border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.nav-btn:hover, .nav-btn.active { color: var(--ink); border-bottom-color: var(--accent); }
+.section { display: none; padding: 48px 0 64px; animation: fadeUp 0.35s ease; }
+.section.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.section-title { font-family: 'DM Serif Display', serif; font-size: 30px; margin-bottom: 8px; }
+.section-desc { color: var(--muted); font-size: 15px; max-width: 660px; margin-bottom: 36px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-bottom: 36px; }
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 28px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.06); transform: translateY(-2px); }
+.card-rank { font-family: 'DM Serif Display', serif; font-size: 40px; color: var(--accent); opacity: 0.25; line-height: 1; margin-bottom: 8px; }
+.card-name { font-family: 'DM Serif Display', serif; font-size: 21px; margin-bottom: 4px; }
+.card-type { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.card-body { font-size: 14px; color: var(--muted); margin-bottom: 16px; line-height: 1.7; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tag { font-size: 11px; padding: 3px 10px; border-radius: 100px; background: var(--tag-bg); color: var(--muted); font-weight: 500; }
+.tag.green { background: var(--green-light); color: var(--green); }
+.tag.amber { background: var(--amber-light); color: var(--amber); }
+.tag.red { background: var(--red-light); color: var(--red); }
+.tag.blue { background: var(--blue-light); color: var(--blue); }
+.tag.purple { background: var(--purple-light); color: var(--purple); }
+.table-wrap { overflow-x: auto; margin-bottom: 36px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead { background: var(--ink); color: #fff; }
+th { padding: 14px 16px; text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; white-space: nowrap; }
+td { padding: 14px 16px; border-top: 1px solid var(--border); vertical-align: top; }
+tr:hover td { background: #fdfcfa; }
+.timeline { position: relative; margin: 36px 0; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.tl-item { position: relative; margin-bottom: 28px; }
+.tl-item::before { content: ''; position: absolute; left: -28px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 3px solid var(--paper); box-shadow: 0 0 0 2px var(--accent); }
+.tl-week { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.tl-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.tl-body { font-size: 14px; color: var(--muted); }
+.accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; background: var(--card); overflow: hidden; }
+.accordion-header { padding: 18px 24px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 15px; user-select: none; transition: background 0.15s; }
+.accordion-header:hover { background: #fdfcfa; }
+.accordion-arrow { transition: transform 0.25s; font-size: 18px; color: var(--muted); }
+.accordion-item.open .accordion-arrow { transform: rotate(180deg); }
+.accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+.accordion-content-inner { padding: 0 24px 20px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+.accordion-content-inner strong { color: var(--ink); }
+.plan-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 28px; overflow: hidden; }
+.plan-header { padding: 24px 28px; display: flex; align-items: center; gap: 16px; cursor: pointer; transition: background 0.15s; }
+.plan-header:hover { background: #fdfcfa; }
+.plan-number { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--accent); line-height: 1; min-width: 40px; }
+.plan-meta { flex: 1; }
+.plan-firm { font-family: 'DM Serif Display', serif; font-size: 22px; }
+.plan-tagline { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.plan-arrow { font-size: 20px; color: var(--muted); transition: transform 0.25s; }
+.plan-card.open .plan-arrow { transform: rotate(180deg); }
+.plan-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.plan-body-inner { padding: 0 28px 28px; border-top: 1px solid var(--border); }
+.plan-section-title { font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin: 24px 0 10px; }
+.plan-body-inner p { font-size: 14px; color: var(--muted); margin-bottom: 8px; line-height: 1.7; }
+.plan-body-inner ul { margin: 8px 0 8px 20px; font-size: 14px; color: var(--muted); line-height: 1.8; }
+.checklist { list-style: none; margin: 16px 0; }
+.checklist li { padding: 8px 0 8px 28px; position: relative; font-size: 14px; }
+.checklist li::before { content: '☐'; position: absolute; left: 0; color: var(--accent); font-size: 16px; }
+.info-block { background: var(--accent-light); border-left: 4px solid var(--accent); padding: 20px 24px; border-radius: 0 8px 8px 0; margin: 24px 0; font-size: 14px; line-height: 1.7; }
+.info-block strong { color: var(--accent-dark); }
+.info-block.blue { background: var(--blue-light); border-left-color: var(--blue); }
+.info-block.blue strong { color: var(--blue); }
+.info-block.green { background: var(--green-light); border-left-color: var(--green); }
+.info-block.green strong { color: var(--green); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 700px) { .two-col, .card-grid { grid-template-columns: 1fr; } .hero-stat-row { gap: 24px; } }
+.mc { text-align: center; font-size: 12px; font-weight: 600; padding: 10px 8px !important; }
+.mc.leader { background: var(--green-light); color: var(--green); }
+.mc.challenger { background: var(--blue-light); color: var(--blue); }
+.mc.visionary { background: var(--purple-light); color: var(--purple); }
+.mc.niche { background: var(--amber-light); color: var(--amber); }
+.mc.strong { background: #e8f0fe; color: #1a73e8; }
+.mc.dropped { background: var(--red-light); color: var(--red); }
+.mc.na { background: #f5f5f5; color: #ccc; }
+.sub-title { font-family: 'DM Serif Display', serif; font-size: 22px; margin: 32px 0 16px; }
+.footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="hero-eyebrow">B2B SaaS CDP — Analyst Relations Playbook</div>
+    <h1>The Surgical Guide to Analyst Briefings</h1>
+    <p class="hero-sub">Research-verified playbook for requesting, preparing, and executing briefings with Gartner, Forrester, IDC, Constellation Research, and Everest Group — with CDP competitive intelligence and tailored engagement plans.</p>
+    <div class="hero-stat-row">
+      <div class="hero-stat"><strong>90%</strong><span>Enterprise buyers consult analysts</span></div>
+      <div class="hero-stat"><strong>FREE</strong><span>No subscription needed to brief</span></div>
+      <div class="hero-stat"><strong>23K+</strong><span>Vendor briefings Gartner runs/yr</span></div>
+      <div class="hero-stat"><strong>510K+</strong><span>Client inquiry meetings/yr at Gartner</span></div>
+    </div>
+  </div>
+</div>
+<div class="nav-bar">
+  <div class="nav-bar-inner">
+    <button class="nav-btn active" data-tab="overview">Top Analysts</button>
+    <button class="nav-btn" data-tab="gartner-deep">Gartner Deep Dive</button>
+    <button class="nav-btn" data-tab="process">Request Process</button>
+    <button class="nav-btn" data-tab="materials">Materials & Prework</button>
+    <button class="nav-btn" data-tab="timeline">Timeline</button>
+    <button class="nav-btn" data-tab="rejections">Rejection Reasons</button>
+    <button class="nav-btn" data-tab="competitive">CDP Competitor Intel</button>
+    <button class="nav-btn" data-tab="plans">5 Surgical Plans</button>
+  </div>
+</div>
+<div class="container">
+
+<!-- TAB 1: TOP ANALYSTS -->
+<div class="section active" id="overview">
+  <h2 class="section-title">Top Analyst Firms for B2B SaaS CDPs</h2>
+  <p class="section-desc">Prioritized by enterprise buyer influence and CDP-specific coverage. All briefings are free — no paid subscription required.</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-rank">01</div>
+      <div class="card-name">Gartner</div>
+      <div class="card-type">Tier 1 — Must Brief</div>
+      <div class="tag-row"><span class="tag green">Magic Quadrant</span><span class="tag">Critical Capabilities</span><span class="tag">Hype Cycle</span><span class="tag">Cool Vendors</span><span class="tag">Peer Insights</span></div>
+      <div class="card-body">The largest analyst firm (~2,500 experts, $6B+ revenue). 70% of revenue from end-user buyers evaluating vendors. Publishes the CDP Magic Quadrant (3rd edition, Jan 2026, 11 vendors). CDP MQ authored by Lizzy Foo Kune, Rachel Dooley, Benjamin Bloom, Audrey Brosnan, Suzanne White. Strictly one-way briefings (vendor → analyst). Focused on corporate viability and business metrics. Audio briefings are recorded and accessible by other Gartner analysts.</div>
+      <div class="tag-row"><span class="tag blue">Lead Time: 2–3 months</span><span class="tag amber">Highly Selective</span><span class="tag">45 min standard</span></div>
+    </div>
+    <div class="card">
+      <div class="card-rank">02</div>
+      <div class="card-name">Forrester</div>
+      <div class="card-type">Tier 1 — Must Brief</div>
+      <div class="tag-row"><span class="tag green">Wave B2C (Q3 2025)</span><span class="tag green">Wave B2B (Q3 2025)</span><span class="tag">Landscape Reports</span></div>
+      <div class="card-body">More product and technology focused. Publishes separate Waves for B2C CDPs (Q3 2025, 29-criterion evaluation) and B2B CDPs (Q3 2025, 11 vendors, 26 criteria). Analysts see themselves as market makers. Transparent evaluation methodology. More willing to engage with earlier-stage companies. Sometimes allows brief Q&A on market trends. Responds within 5 business days. Also offers paid white papers and webinars that build analyst relationships as a side benefit.</div>
+      <div class="tag-row"><span class="tag blue">Lead Time: 3–4 weeks</span><span class="tag green">More Accessible</span><span class="tag">30-60 min briefings</span></div>
+    </div>
+    <div class="card">
+      <div class="card-rank">03</div>
+      <div class="card-name">IDC</div>
+      <div class="card-type">Tier 1 — High Priority</div>
+      <div class="tag-row"><span class="tag green">MarketScape B2C</span><span class="tag green">MarketScape B2B</span><span class="tag green">MarketScape Retail</span><span class="tag">Market Share</span></div>
+      <div class="card-body">The quantitative powerhouse. Published three CDP MarketScapes: B2C (Dec 2024, 18 vendors), B2B (Dec 2024), and Retail (Jun 2025). CDP lead analyst: Tapan Patel (Research Director). 1,300+ analysts worldwide with strong APAC/EMEA presence. Briefings are more of a mutual exchange — analysts may share market observations.</div>
+      <div class="tag-row"><span class="tag blue">Lead Time: 2–4 weeks</span><span class="tag green">Receptive</span><span class="tag">Data-driven</span></div>
+    </div>
+    <div class="card">
+      <div class="card-rank">04</div>
+      <div class="card-name">Constellation Research</div>
+      <div class="card-type">Tier 2 — Strategic</div>
+      <div class="tag-row"><span class="tag green">ShortList</span><span class="tag">SuperNova Awards</span><span class="tag">BT150</span></div>
+      <div class="card-body">Silicon Valley boutique led by R "Ray" Wang. Focused on disruptive tech and digital transformation. Coined "AI Exponentials" for companies achieving massive scale with small teams. Most accessible and startup-friendly. Analysts reachable directly via social media. Ideal first briefing for practice and early market validation.</div>
+      <div class="tag-row"><span class="tag blue">Lead Time: 1–3 weeks</span><span class="tag green">Very Accessible</span></div>
+    </div>
+    <div class="card">
+      <div class="card-rank">05</div>
+      <div class="card-name">Everest Group</div>
+      <div class="card-type">Tier 2 — Strategic</div>
+      <div class="tag-row"><span class="tag green">PEAK Matrix</span><span class="tag">Market Reports</span></div>
+      <div class="card-body">Strong in IT services, automation, and enterprise SaaS procurement. PEAK Matrix increasingly referenced by enterprise buyers in GBS/shared services. Most relevant if your CDP touches operations, automation, or data services. Growing rapidly and expanding martech/data platform coverage.</div>
+      <div class="tag-row"><span class="tag blue">Lead Time: 2–3 weeks</span><span class="tag green">Accessible</span></div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">Additional Analyst Firms with Verified CDP Coverage</h3>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Beyond the Big 5, these firms have published CDP-specific evaluations or reports that your competitors actively cite. Sourced from vendor press releases and firm publication pages.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Firm</th><th>Tier</th><th>CDP-Specific Reports</th><th>Why It Matters for CDPs</th><th>Competitors Using This Firm</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Everest Group</strong></td>
+          <td>Tier 2</td>
+          <td>CDP PEAK Matrix (2023, 2025 — evaluated 25+ vendors)</td>
+          <td>Publishes a dedicated CDP PEAK Matrix — the only firm beyond the Big 3 with a structured CDP vendor evaluation of this scale. Named Tealium a Leader. Analyst: Nisha Krishan (Practice Director).</td>
+          <td>Tealium (Leader, cited in press releases and blog)</td>
+        </tr>
+        <tr>
+          <td><strong>Quadrant Knowledge Solutions</strong></td>
+          <td>Tier 3</td>
+          <td>CDP SPARK Matrix</td>
+          <td>Published a SPARK Matrix specifically for CDPs. Evaluates vendors on technology excellence and customer impact. Lower profile than Gartner/Forrester but cited by vendors as validation.</td>
+          <td>Tealium (cited as leading solution on their blog)</td>
+        </tr>
+        <tr>
+          <td><strong>Research in Action</strong></td>
+          <td>Tier 3</td>
+          <td>CDP Vendor Selection Matrix</td>
+          <td>European analyst firm. Published a CDP vendor evaluation. Analyst: Peter O'Neill (Research Director). Evaluates on market presence, growth rate, customer traction, strategy, and customer satisfaction.</td>
+          <td>Tealium (highest score for strategy, #1 in customer satisfaction per their blog)</td>
+        </tr>
+        <tr>
+          <td><strong>451 Research (S&P Global)</strong></td>
+          <td>Tier 2</td>
+          <td>Market insight reports on CDP category, M&A analysis</td>
+          <td>Fastest-reacting analyst firm on acquisitions and product launches. Particularly valuable for CDP M&A commentary (ActionIQ/Uniphore, mParticle/Rokt, Lytics/ContentStack). Deep on emerging tech and data infrastructure.</td>
+          <td>Widely cited in CDP industry commentary; no structured CDP evaluation report like MQ/Wave</td>
+        </tr>
+        <tr>
+          <td><strong>CDP Institute</strong></td>
+          <td>Independent</td>
+          <td>Semi-annual industry updates, 200+ vendor directory, market sizing</td>
+          <td>Founded by David Raab, who coined the term "CDP." Publishes market size, vendor count, funding, and M&A data. Independent — not aligned with any vendor. The most respected independent voice on the CDP category. Manages CDP.com.</td>
+          <td>Treasure Data (sponsors CDP.com content), all major vendors listed in directory</td>
+        </tr>
+        <tr>
+          <td><strong>Futurum Group</strong></td>
+          <td>Tier 3</td>
+          <td>Martech and CX analysis, vendor commentary</td>
+          <td>Digital transformation and emerging tech focused. Provides market commentary, analyst opinion, and vendor analysis. Not a structured evaluation like MQ/Wave but amplifies market narratives.</td>
+          <td>Various — commentary on major CDP moves</td>
+        </tr>
+        <tr>
+          <td><strong>Omdia (Informa Tech)</strong></td>
+          <td>Tier 2</td>
+          <td>Martech, data analytics, CX technology reports</td>
+          <td>Formerly Ovum. Strong in telecom, media, and data infrastructure. Relevant if your CDP has a data infrastructure or telco/media angle. Published Decision Matrix reports for adjacent categories.</td>
+          <td>Various — primarily relevant for infrastructure-layer CDPs</td>
+        </tr>
+        <tr>
+          <td><strong>G2</strong></td>
+          <td>Review Platform</td>
+          <td>CDP Grid Report (quarterly), crowdsourced reviews</td>
+          <td>Not a traditional analyst firm, but enterprise buyers increasingly use G2 alongside Gartner. G2 Grid reports are based on verified user reviews and market presence. High G2 scores can influence analyst perceptions.</td>
+          <td>Salesforce, Tealium, Twilio Segment, BlueConic — all actively drive G2 reviews</td>
+        </tr>
+        <tr>
+          <td><strong>TrustRadius</strong></td>
+          <td>Review Platform</td>
+          <td>CDP "Top Rated" awards</td>
+          <td>Another review platform used by enterprise buyers. Tealium won TrustRadius "Top Rated" awards in 3 categories (Customer Data, Tag Management, Streaming Analytics).</td>
+          <td>Tealium (cited Top Rated awards on blog)</td>
+        </tr>
+        <tr>
+          <td><strong>MarketsandMarkets</strong></td>
+          <td>Market Sizing</td>
+          <td>CDP market forecast report (2021–2026)</td>
+          <td>Provides market sizing and forecast data (CDP market projected at $28.2B by 2028). Not a vendor evaluation firm but useful for TAM/market context in your briefing materials.</td>
+          <td>Cited across CDP industry for market sizing data</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-block">
+    <strong>Vertical-specific firms to consider:</strong> Celent and AITE-Novarica for fintech/banking CDPs. KLAS Research for healthtech CDPs. RedMonk for developer-focused data tools. ISG for managed services and IT outsourcing.
+  </div>
+</div>
+
+<!-- TAB: GARTNER DEEP DIVE -->
+<div class="section" id="gartner-deep">
+  <h2 class="section-title">Gartner Deep Dive</h2>
+  <p class="section-desc">Insights from Gartner's own proprietary intelligence network. Understanding how Gartner operates internally helps you tailor your pitch to what they actually value.</p>
+  <div class="info-block blue">
+    <strong>Revenue split insight:</strong> 70% of Gartner's revenue comes from end-user buyers (enterprises evaluating vendors like you). 20% from tech/service providers. 10% from VC/PE. Analysts optimize for buyer needs — position yourself as solving buyer problems, not selling features.
+  </div>
+  <h3 class="sub-title">Gartner's Intelligence Network</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-name" style="font-size:17px;">Scale of Proprietary Data</div>
+      <div class="card-body">2,400+ business and technology experts with deep real-world experience. 17,000+ insights published annually. 510,000+ client inquiry meetings/yr. 23,000+ vendor briefings/yr. 10M+ data points about C-level challenges and vendor intelligence. 100,000+ executives in proprietary research surveys. Gartner Peer Insights: 180,000+ enterprise IT users sharing 800,000+ reviews covering 30,000+ IT products.</div>
+    </div>
+    <div class="card">
+      <div class="card-name" style="font-size:17px;">AI Focus (Critical for CDP Pitch)</div>
+      <div class="card-body">Gartner positions itself as the world authority on AI. 6,000+ pieces of AI content. 4,000+ AI use cases and case studies. 200,000+ client conversations on AI. 500,000+ AskGartner questions answered. 250+ unicorns accelerated growth with Gartner in past 5 years. <strong>Your CDP briefing must lead with AI.</strong></div>
+    </div>
+  </div>
+  <h3 class="sub-title">Tech CEO Priorities Gartner Highlights</h3>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">Align your briefing to these themes that Gartner uses with their tech CEO clients:</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-name" style="font-size:16px;">AI-Native Economics</div>
+      <div class="card-body">75% of VC investment flowing to AI-native startups. 72% of Tech CEOs believe Agentic AI will deliver fully personalized client experiences. If your CDP is AI-native, this is your lead message.</div>
+    </div>
+    <div class="card">
+      <div class="card-name" style="font-size:16px;">Speed of Differentiation</div>
+      <div class="card-body">Gartner estimates new software feature differentiation lasts less than 6 months as competitive advantage. Show how your moat extends beyond features — data network effects, composable architecture, ecosystem lock-in.</div>
+    </div>
+    <div class="card">
+      <div class="card-name" style="font-size:16px;">Scale Go-to-Market</div>
+      <div class="card-body">Gartner advises tech CEOs on channels, positioning, and growth strategies. Demonstrate GTM maturity: scalable acquisition engine, clear ICP, repeatable sales motion, enterprise readiness.</div>
+    </div>
+  </div>
+  <h3 class="sub-title">Gartner's Four Value Pillars</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Pillar</th><th>What It Covers</th><th>How to Leverage in Briefing</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Buyer Insights</strong></td><td>MQs, Critical Capabilities, Buying Journeys. Peer Insights: 180,000+ enterprise IT users, 800,000+ reviews, 30,000+ IT products.</td><td>Show buyer journey understanding. Reference Peer Insights. Demonstrate enterprise readiness.</td></tr>
+        <tr><td><strong>Market Insights</strong></td><td>Hype Cycles, Market Forecasts, Share Reports, Opportunity Maps. 100+ markets covered.</td><td>Position within Gartner's CDP category taxonomy. Reference their market sizing. Align with where they see CDPs heading.</td></tr>
+        <tr><td><strong>Industry Insights</strong></td><td>Banking, communications, energy, insurance, healthcare, manufacturing, retail, public sector — buyer & provider sides.</td><td>Lead with vertical-specific customer stories in industries Gartner's clients ask about most.</td></tr>
+        <tr><td><strong>Role Insights</strong></td><td>Best practices for Tech CEOs, Product Management, Product Marketing. Scores, benchmarks, diagnostics.</td><td>Show organizational maturity. Demonstrate recognized best practices (PLG, outcome-based pricing, etc.).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-block green">
+    <strong>CDP MQ 2026 Analyst Team:</strong> Lizzy Foo Kune, Rachel Dooley, Benjamin Bloom, Audrey Brosnan, Suzanne White. Published January 26, 2026. Evaluated 11 vendors using 15 weighted criteria. Research each analyst's profile before submitting.
+  </div>
+
+  <h3 class="sub-title">Insider Insights from Gartner's Sales Playbook</h3>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">These details come from Gartner's own sales materials and reveal how they think about vendor relationships:</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-name" style="font-size:16px;">Startup Channel: Pre-Rev to Series C</div>
+      <div class="card-body">Gartner's emerging/startup channel explicitly works with companies that are <strong>pre-revenue to Series C</strong>. They provide insight into buyers, competitors, market, and technology to help these companies scale. This means even early-stage CDPs can engage Gartner — you don't need to be enterprise-scale to start the relationship.</div>
+    </div>
+    <div class="card">
+      <div class="card-name" style="font-size:16px;">Emerging Tech & Trends = 3rd Most Read</div>
+      <div class="card-body">Gartner's Emerging Tech & Trends reports are the <strong>3rd most-read research at Gartner</strong>, behind only Magic Quadrants. These track disruptive technology 0–8 years out using patent data, academic papers, VC investment, talent data, M&A signals, NLP on Peer Insights, and client inquiries. If your CDP has novel tech, getting featured here is a high-impact alternative to the MQ.</div>
+    </div>
+    <div class="card">
+      <div class="card-name" style="font-size:16px;">Partnership Roadmap (4 Phases)</div>
+      <div class="card-body">Gartner's sales team follows a 4-phase engagement: <strong>1) Introduce & Understand → 2) Align & Demonstrate Capabilities → 3) Configuration & Proposal → 4) Kick-Off with Delivery Team.</strong> Understanding this sequence helps you anticipate what comes after your initial briefing — the briefing is just phase 1.</div>
+    </div>
+    <div class="card">
+      <div class="card-name" style="font-size:16px;">Gartner's ROI Framework for Vendors</div>
+      <div class="card-body">Gartner frames its value to tech vendors across 4 pillars: <strong>Revenue Growth</strong> (market/competitive insights, channel strategy), <strong>Cost Savings</strong> (replace consulting spend with analyst access), <strong>Productivity Returns</strong> (messaging frameworks, PM best practices), <strong>Risk Mitigation</strong> (avoid poor product-market fit with opportunity maps). Mirror this language in your pitch.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: PROCESS -->
+<div class="section" id="process">
+  <h2 class="section-title">How to Request a Briefing</h2>
+  <p class="section-desc">Each firm has a distinct submission process. All are free. Your request must be compelling enough for the analyst to accept.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Firm</th><th>Submission URL</th><th>Key Details</th><th>Response</th><th>Scheduling</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Gartner</strong></td><td>gartner.com/en/contact/vendor-briefings</td><td>Hidden 500-char limit per field. Free account. Specialist assigned within 1 business day with tracking reference number.</td><td>2–3 business days</td><td>2–4 wks after accept (2–3 mo total)</td></tr>
+        <tr><td><strong>Forrester</strong></td><td>forrester.com/help/analyst-briefing</td><td>Generous text fields. Free profile. Routed within 1 business day. Tells you reason if declined.</td><td>5 business days</td><td>3–4 weeks</td></tr>
+        <tr><td><strong>IDC</strong></td><td>idc.com/contact/vendor_briefing</td><td>Scheduled by analyst availability + content relevance. Free.</td><td>~1 week</td><td>2–4 weeks</td></tr>
+        <tr><td><strong>Constellation</strong></td><td>constellationr.com + direct social outreach</td><td>Relationship-driven. Analysts on Twitter/LinkedIn. Schedule directly.</td><td>Days</td><td>1–3 weeks</td></tr>
+        <tr><td><strong>Everest</strong></td><td>everestgrp.com/analyst-briefings</td><td>Company details + topic. Routed by coverage area.</td><td>~1 week</td><td>2–3 weeks</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="sub-title">Request Dos & Don'ts</h3>
+  <div class="two-col">
+    <div class="accordion-item"><div class="accordion-header"><span>✅ Use their exact category language</span><span class="accordion-arrow">▾</span></div><div class="accordion-content"><div class="accordion-content-inner">Gartner: "Customer Data Platforms." Forrester separates B2C and B2B CDPs. IDC: "Customer Data Platforms Focused on B2C/B2B Users." Map your product to their exact taxonomy — don't invent your own category label in the request.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header"><span>✅ Reference their recent work</span><span class="accordion-arrow">▾</span></div><div class="accordion-content"><div class="accordion-content-inner">Example: <strong>"The platformization vs. agentification split you identified in the 2026 CDP MQ aligns directly with our approach to [X]…"</strong> This proves you've done your homework and are relevant to their current research agenda.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header"><span>❌ Don't take the sales rep shortcut</span><span class="accordion-arrow">▾</span></div><div class="accordion-content"><div class="accordion-content-inner">Submitting organically gives valuable signal — if accepted without a sales push, it means buyers are already asking about you. That's market validation money can't buy.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header"><span>❌ Never cite competing firm's research</span><span class="accordion-arrow">▾</span></div><div class="accordion-content"><div class="accordion-content-inner">Never show Forrester data to Gartner or vice versa. Former analysts call this a major pet peeve and instant credibility killer. Use only the firm's own research and your proprietary data.</div></div></div>
+  </div>
+</div>
+
+<!-- TAB: MATERIALS -->
+<div class="section" id="materials">
+  <h2 class="section-title">Materials & Prework</h2>
+  <p class="section-desc">Everything you need before requesting and before delivering. Preparation is the single biggest differentiator.</p>
+  <div class="info-block"><strong>Always have a deck.</strong> A former Gartner analyst called out vendors who arrive without one as a major pet peeve. The deck is your leave-behind. Gartner records audio from briefings, making it accessible to other analysts — your presentation reaches beyond the room.</div>
+  <h3 class="sub-title">Briefing Deck Structure (30 min)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Section</th><th>Time</th><th>Include</th><th>Common Mistakes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Company</strong></td><td>3 min</td><td>Founded, funding, headcount, key execs, revenue. For startups: who funds you.</td><td>10+ min on backstory</td></tr>
+        <tr><td><strong>Problem & Market</strong></td><td>3 min</td><td>Problem, who feels it, why now. Use THEIR category language.</td><td>Citing competitor firm's research</td></tr>
+        <tr><td><strong>Product</strong></td><td>10 min</td><td>Architecture, capabilities, differentiation. For CDPs: identity resolution, unification, AI/ML, activation. Optional demo at 45 min.</td><td>Feature-dumping sans outcomes</td></tr>
+        <tr><td><strong>Customers</strong></td><td>5 min</td><td>2–3 stories with metrics. Logo slide. Enterprise wins for Gartner.</td><td>Vague claims without data</td></tr>
+        <tr><td><strong>Traction</strong></td><td>4 min</td><td>Growth, retention/NRR, notable wins, roadmap. Revenue trajectory for Gartner.</td><td>Overpromising vapor features</td></tr>
+        <tr><td><strong>Competitive</strong></td><td>3 min</td><td>Honest comparison to alternatives. Analysts know the market deeply.</td><td>Bashing competitors</td></tr>
+        <tr><td><strong>Q&A</strong></td><td>2 min</td><td>Clarification questions only — not feedback (that's a paid inquiry).</td><td>Turning into feedback session</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="sub-title">Pre-Briefing Checklist</h3>
+  <ul class="checklist">
+    <li><strong>Analyst mapping:</strong> 2–3 analysts per firm covering CDPs. Gartner CDP MQ: Lizzy Foo Kune, Rachel Dooley, Benjamin Bloom, Audrey Brosnan, Suzanne White. IDC CDP: Tapan Patel.</li>
+    <li><strong>Share deck 48+ hours before:</strong> Forrester explicitly requires this. Best practice for all firms.</li>
+    <li><strong>Send attendee list with roles:</strong> Saves 3 min of a 30-min briefing (10% of your time).</li>
+    <li><strong>Customer reference list:</strong> 3–5 referenceable customers with titles, use cases, outcome metrics.</li>
+    <li><strong>Drive Gartner Peer Insights reviews first:</strong> 800K+ reviews in the system. Analysts check these.</li>
+    <li><strong>1-page company brief:</strong> Positioning, key metrics, logos, architecture, contact info as leave-behind.</li>
+    <li><strong>Report calendar:</strong> Know if a CDP MQ, Wave, or MarketScape is upcoming — time your briefing to precede it.</li>
+  </ul>
+</div>
+
+<!-- TAB: TIMELINE -->
+<div class="section" id="timeline">
+  <h2 class="section-title">Full Engagement Timeline</h2>
+  <p class="section-desc">12-week plan from zero to completed briefings across all five firms.</p>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-week">Weeks 1–2</div><div class="tl-title">Research & Analyst Mapping</div><div class="tl-body">Map CDP analysts across all 5 firms. Read report abstracts. Follow analysts on LinkedIn/Twitter. Identify upcoming MQ/Wave/MarketScape cycles. Create prioritized analyst list.</div></div>
+    <div class="tl-item"><div class="tl-week">Weeks 3–4</div><div class="tl-title">Materials Development</div><div class="tl-body">Build core deck with firm-specific variants. Tailor: Gartner (business viability), Forrester (product depth), IDC (quantitative), Constellation (disruption), Everest (operations). Internal rehearsals with CEO/CTO.</div></div>
+    <div class="tl-item"><div class="tl-week">Week 5</div><div class="tl-title">Submit Batch 1: Forrester + Constellation + Everest</div><div class="tl-body">Fastest-responding firms first. Gets you 2–3 completed briefings before Gartner opens, giving you practice reps and feedback signals.</div></div>
+    <div class="tl-item"><div class="tl-week">Weeks 5–6</div><div class="tl-title">Submit Batch 2: Gartner + IDC</div><div class="tl-body">Gartner: draft in doc first (500-char limit), allow 2–3 month total lead time. IDC simultaneously. Gartner assigns specialist in 1 business day with tracking reference.</div></div>
+    <div class="tl-item"><div class="tl-week">Weeks 6–8</div><div class="tl-title">Execute Batch 1 Briefings</div><div class="tl-body">Deliver Constellation, Everest, Forrester briefings. Debrief after each. Iterate deck. Send leave-behind within 24 hours.</div></div>
+    <div class="tl-item"><div class="tl-week">Weeks 8–10</div><div class="tl-title">Execute IDC Briefing</div><div class="tl-body">Lead with quantitative data. Ask about colleague analysts who should also be briefed.</div></div>
+    <div class="tl-item"><div class="tl-week">Weeks 10–12</div><div class="tl-title">Execute Gartner (Battle-Tested)</div><div class="tl-body">Your most polished delivery after 3–4 prior briefings. Strictly one-way. Recorded. Follow up promptly.</div></div>
+    <div class="tl-item"><div class="tl-week">Week 12+</div><div class="tl-title">Quarterly Cadence</div><div class="tl-body">Brief key analysts 3–4x/year. Material update each time. Drive Peer Insights reviews. Track mentions. Build toward MQ/Wave inclusion (12–18 months).</div></div>
+  </div>
+</div>
+
+<!-- TAB: REJECTIONS -->
+<div class="section" id="rejections">
+  <h2 class="section-title">Why Briefings Get Rejected</h2>
+  <p class="section-desc">Sourced from official Forrester documentation, former Gartner analyst commentary, and IIAR best practices.</p>
+  <div class="card-grid">
+    <div class="card"><div class="card-name" style="font-size:17px;">Calendar Availability</div><div class="tag-row"><span class="tag amber">Most Common</span></div><div class="card-body">Analysts overloaded with briefings, inquiries, research, travel. Forrester's official guidance: resubmit in 3–6 months. Lead times spike around Gartner events (47 events, 75K attendees in 2023).</div></div>
+    <div class="card"><div class="card-name" style="font-size:17px;">Timing Mismatch</div><div class="tag-row"><span class="tag amber">Structural</span></div><div class="card-body">Analyst interested but not actively researching your area. Forrester explicitly lists this. Resubmit when their research cycle aligns — monitor publication calendars.</div></div>
+    <div class="card"><div class="card-name" style="font-size:17px;">Coverage Mismatch</div><div class="tag-row"><span class="tag red">Preventable</span></div><div class="card-body">Wrong analyst or company doesn't fit coverage. Forrester lists "lack of coverage" as official rejection reason. Fix: research analyst directories. Match analyst to topic precisely.</div></div>
+    <div class="card"><div class="card-name" style="font-size:17px;">Vague Request</div><div class="tag-row"><span class="tag red">Preventable</span></div><div class="card-body">A former Forrester analyst noted surprise at how many requests require Googling the vendor. Fix: Answer Who? What? What's the briefing about? Why relevant to their current research?</div></div>
+    <div class="card"><div class="card-name" style="font-size:17px;">Revenue Threshold</div><div class="tag-row"><span class="tag amber">Gartner-Specific</span></div><div class="card-body">The 2026 CDP MQ dropped 4 vendors for not meeting updated inclusion criteria. If pre-revenue or very early, Gartner may decline. Start with Constellation/Forrester. Build traction first.</div></div>
+    <div class="card"><div class="card-name" style="font-size:17px;">Nothing New</div><div class="tag-row"><span class="tag amber">Repeat Briefings</span></div><div class="card-body">A former Forrester analyst noted declining when "nothing new they need to be updated on." Always lead with a clear trigger: product launch, major win, funding, market shift.</div></div>
+  </div>
+  <div class="info-block"><strong>If Gartner declines:</strong> Offer a brief written update instead — many analysts accept email materials when they can't take a live briefing. Ask the specialist about other analysts who might be interested.</div>
+</div>
+
+<!-- TAB: COMPETITIVE INTEL -->
+<div class="section" id="competitive">
+  <h2 class="section-title">CDP Competitor Intelligence</h2>
+  <p class="section-desc">Where your CDP competitors appear across major analyst evaluations. Sourced from published reports and vendor announcements.</p>
+
+  <h3 class="sub-title">Competitor × Analyst Report Matrix</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Vendor</th><th>Gartner MQ '25</th><th>Gartner MQ '26</th><th>Forrester B2C '25</th><th>Forrester B2B '25</th><th>IDC B2C '24</th><th>IDC Retail '25</th><th>Everest PEAK</th><th>Other Firms</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Salesforce</strong></td><td class="mc leader">Leader</td><td class="mc leader">Leader</td><td class="mc leader">Leader</td><td class="mc na">—</td><td class="mc leader">Incl.</td><td class="mc leader">Incl.</td><td class="mc na">—</td><td style="font-size:11px;">G2, Peer Insights</td></tr>
+        <tr><td><strong>Tealium</strong></td><td class="mc leader">Leader</td><td class="mc challenger">Challenger</td><td class="mc strong">Strong P.</td><td class="mc na">—</td><td class="mc leader">Incl.</td><td class="mc leader">Incl.</td><td class="mc leader">Leader</td><td style="font-size:11px;">Research in Action, QKS SPARK, TrustRadius, G2</td></tr>
+        <tr><td><strong>Adobe</strong></td><td class="mc visionary">Visionary</td><td class="mc visionary">Visionary</td><td class="mc leader">Leader</td><td class="mc na">—</td><td class="mc leader">Incl.</td><td class="mc leader">Leader</td><td class="mc na">—</td><td style="font-size:11px;">G2</td></tr>
+        <tr><td><strong>Treasure Data</strong></td><td class="mc challenger">Challenger</td><td class="mc challenger">Challenger</td><td class="mc leader">Leader</td><td class="mc strong">Strong P.</td><td class="mc leader">Incl.</td><td class="mc leader">Incl.</td><td class="mc na">—</td><td style="font-size:11px;">CDP Institute</td></tr>
+        <tr><td><strong>Uniphore (ActionIQ)</strong></td><td class="mc niche">Niche</td><td class="mc leader">Leader</td><td class="mc leader">Leader</td><td class="mc na">—</td><td class="mc leader">Leader</td><td class="mc leader">Leader</td><td class="mc na">—</td><td style="font-size:11px;">—</td></tr>
+        <tr><td><strong>Hightouch</strong></td><td class="mc na">Not incl.</td><td class="mc leader">Leader</td><td class="mc na">—</td><td class="mc na">—</td><td class="mc na">—</td><td class="mc na">—</td><td class="mc na">—</td><td style="font-size:11px;">Peer Insights</td></tr>
+        <tr><td><strong>Oracle</strong></td><td class="mc visionary">Visionary</td><td class="mc leader">Leader</td><td class="mc na">—</td><td class="mc leader">Leader</td><td class="mc na">—</td><td class="mc na">—</td><td class="mc na">—</td><td style="font-size:11px;">—</td></tr>
+        <tr><td><strong>Amperity</strong></td><td class="mc niche">Niche</td><td class="mc niche">Niche</td><td class="mc strong">Strong P.</td><td class="mc na">—</td><td class="mc leader">Incl.</td><td class="mc leader">Leader</td><td class="mc na">—</td><td style="font-size:11px;">—</td></tr>
+        <tr><td><strong>BlueConic</strong></td><td class="mc niche">Niche</td><td class="mc niche">Niche</td><td class="mc strong">Strong P.</td><td class="mc na">—</td><td class="mc leader">Incl.</td><td class="mc leader">Incl.</td><td class="mc na">—</td><td style="font-size:11px;">—</td></tr>
+        <tr><td><strong>Twilio Segment</strong></td><td class="mc niche">Niche</td><td class="mc niche">Niche</td><td class="mc strong">Strong P.</td><td class="mc na">—</td><td class="mc leader">Incl.</td><td class="mc na">—</td><td class="mc na">—</td><td style="font-size:11px;">G2</td></tr>
+        <tr><td><strong>Microsoft</strong></td><td class="mc na">—</td><td class="mc na">—</td><td class="mc strong">Strong P.</td><td class="mc na">—</td><td class="mc na">—</td><td class="mc na">—</td><td class="mc na">—</td><td style="font-size:11px;">—</td></tr>
+        <tr><td><strong>Redpoint Global</strong></td><td class="mc niche">Niche</td><td class="mc dropped">Dropped</td><td class="mc na">Contender</td><td class="mc na">—</td><td class="mc leader">Incl.</td><td class="mc leader">Incl.</td><td class="mc na">—</td><td style="font-size:11px;">—</td></tr>
+        <tr><td><strong>Zeta Global</strong></td><td class="mc niche">Niche</td><td class="mc dropped">Dropped</td><td class="mc na">Contender</td><td class="mc na">—</td><td class="mc na">—</td><td class="mc na">—</td><td class="mc na">—</td><td style="font-size:11px;">—</td></tr>
+        <tr><td><strong>mParticle (→ Rokt)</strong></td><td class="mc niche">Niche</td><td class="mc dropped">Acquired</td><td class="mc na">Contender</td><td class="mc na">—</td><td class="mc na">—</td><td class="mc na">—</td><td class="mc na">—</td><td style="font-size:11px;">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title">Market Shakeup: What's Changed</h3>
+  <div class="card-grid">
+    <div class="card"><div class="card-name" style="font-size:16px;">Massive Consolidation</div><div class="tag-row"><span class="tag red">3 CDPs Acquired in 12 Mo</span></div><div class="card-body">ActionIQ → Uniphore. Lytics → ContentStack. mParticle → Rokt. Happened between 2025 evaluation and publication. Signals independent CDP viability challenges and creates whitespace for new entrants.</div></div>
+    <div class="card"><div class="card-name" style="font-size:16px;">Tightening Inclusion Criteria</div><div class="tag-row"><span class="tag amber">4+ Vendors Dropped per Year</span></div><div class="card-body">2025: SAP, Blueshift, Dun & Bradstreet, Leadspace, Zeotap dropped. 2026: ActionIQ, Redpoint, mParticle, Zeta dropped. 9+ vendors eliminated in 2 years. Revenue and customer thresholds are rising.</div></div>
+    <div class="card"><div class="card-name" style="font-size:16px;">Platformization vs. Agentification</div><div class="tag-row"><span class="tag purple">Gartner's 2026 Key Theme</span></div><div class="card-body">Gartner's 2026 MQ identifies a fundamental split. Platformization: CDP as foundational layer of integrated ecosystem (Adobe, Oracle, Salesforce). Agentification: AI agents autonomously manage data (Hightouch, Uniphore). Pick your side.</div></div>
+    <div class="card"><div class="card-name" style="font-size:16px;">Composable CDP Validated</div><div class="tag-row"><span class="tag green">Hightouch → Leader in Year 1</span></div><div class="card-body">Hightouch entered the 2026 Gartner MQ directly as a Leader — first vendor to achieve this. Warehouse-native, composable architecture. Validates the thesis that you don't need to copy data to deliver CDP value.</div></div>
+  </div>
+
+  <h3 class="sub-title">CDP Analyst Report Authors</h3>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Named authors on published CDP evaluation reports. Sourced from official report citations on vendor websites and firm publication pages.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Firm</th><th>Report</th><th>Published Authors (as cited on reports)</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="3"><strong>Gartner</strong></td><td>CDP MQ 2024</td><td>Lizzy Foo Kune, Benjamin Bloom, Rachel Smith, Adriel Tey, Suzanne White, David Walters</td><td>Salesforce, Tealium, Treasure Data vendor pages citing report</td></tr>
+        <tr><td>CDP MQ 2025 + Critical Capabilities</td><td>Lizzy Foo Kune, Rachel Smith, Benjamin Bloom, Suzanne White, Audrey Brosnan, David Walters, Adriel Tey</td><td>Salesforce, Treasure Data vendor pages citing report</td></tr>
+        <tr><td>CDP MQ 2026</td><td>Lizzy Foo Kune, Rachel Dooley, Benjamin Bloom, Audrey Brosnan, Suzanne White</td><td>Uniphore vendor page citing report</td></tr>
+        <tr><td rowspan="2"><strong>Forrester</strong></td><td>B2C CDP Wave Q3 2024</td><td>Joe Stanhope, Colleen Fazio (blog co-authors for the Wave announcement)</td><td>Forrester blog, CDO Trends</td></tr>
+        <tr><td>B2B CDP Wave Q3 2025</td><td>Not publicly disclosed by name in available vendor citations. 11 vendors evaluated across 26 criteria.</td><td>Oracle, Treasure Data press releases</td></tr>
+        <tr><td rowspan="2"><strong>IDC</strong></td><td>MarketScape B2C & B2B (Dec 2024)</td><td>Tapan Patel (Research Director, CDP, Intelligence & Analytics)</td><td>IDC blog, Uniphore vendor page</td></tr>
+        <tr><td>MarketScape Retail CDP (Jun 2025)</td><td>Ornella Urso (Research Director, Retail Insights)</td><td>IDC publication page, Amperity & Adobe vendor pages</td></tr>
+        <tr><td><strong>CDP Institute</strong></td><td>Semi-annual CDP Industry Updates, vendor directory</td><td>David Raab (Founder)</td><td>CDP.com, Treasure Data partnership citations</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-block">
+    <strong>Note on sourcing:</strong> Individual analyst names above are taken exclusively from official report citations published on vendor websites (e.g., Salesforce, Tealium, Uniphore, Treasure Data, Adobe) and Forrester/Gartner blog posts. Which specific analysts a competitor <em>briefed</em> (vs. who authored the report) is not publicly disclosed — briefings are confidential. What is verifiable is which firms and reports each competitor appeared in.
+  </div>
+
+  <h3 class="sub-title">Which Analyst Firms Did Your Competitors Use?</h3>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Verified from published reports, vendor press releases, and analyst firm pages. Shows which competitors invest across which firms — and where they promote their strongest positioning.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Competitor</th><th>Gartner</th><th>Forrester</th><th>IDC</th><th>Other Firms</th><th>Strongest Positioning</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Salesforce</strong></td>
+          <td>MQ Leader (2024, 2025, 2026) — 3 consecutive years</td>
+          <td>B2C Wave Leader (Q3 2024). Cross-Channel Marketing Hubs Leader.</td>
+          <td>Included in B2C MarketScape. Included in Retail MarketScape.</td>
+          <td>G2, Gartner Peer Insights (extensive review campaigns)</td>
+          <td>Gartner MQ — sole Leader in 2026, highest execution + furthest vision</td>
+        </tr>
+        <tr>
+          <td><strong>Tealium</strong></td>
+          <td>MQ Leader (2024, 2025) → Challenger (2026)</td>
+          <td>B2C Wave Strong Performer (Q3 2024)</td>
+          <td>Included in B2C MarketScape. Included in Retail MarketScape.</td>
+          <td>Everest Group, Research in Action (cited on Tealium blog)</td>
+          <td>Gartner MQ (but dropped from Leader to Challenger in 2026)</td>
+        </tr>
+        <tr>
+          <td><strong>Adobe</strong></td>
+          <td>MQ Visionary (2024, 2025, 2026)</td>
+          <td>B2C Wave Leader (Q3 2024)</td>
+          <td>Included in B2C MarketScape. Retail MarketScape Leader (Jun 2025).</td>
+          <td>G2</td>
+          <td>IDC Retail MarketScape — named Leader. Forrester B2C Wave Leader.</td>
+        </tr>
+        <tr>
+          <td><strong>Treasure Data</strong></td>
+          <td>MQ Challenger (2025, 2026)</td>
+          <td>B2C Wave Leader (Q3 2024, Q3 2025). B2B Wave Strong Performer (Q3 2025).</td>
+          <td>Included in B2C MarketScape. Included in Retail MarketScape.</td>
+          <td>CDP Institute (sponsors CDP.com content via David Raab)</td>
+          <td>Widest coverage — appears in all 3 firms' B2C + B2B reports. Forrester B2C Leader.</td>
+        </tr>
+        <tr>
+          <td><strong>Uniphore (ActionIQ)</strong></td>
+          <td>MQ Niche (2025 as ActionIQ) → Leader (2026 as Uniphore)</td>
+          <td>B2C Wave Leader (Q3 2024 as ActionIQ)</td>
+          <td>B2C MarketScape Leader — highest capabilities score. Retail MarketScape Leader (2025).</td>
+          <td>Actively promotes across all firms — most reports cited on their website</td>
+          <td>Multi-firm dominance post-acquisition. Leader in Gartner 2026, IDC B2C, IDC Retail.</td>
+        </tr>
+        <tr>
+          <td><strong>Hightouch</strong></td>
+          <td>Not included (2024, 2025) → Leader (2026, first year included)</td>
+          <td>Not yet evaluated in any CDP Wave</td>
+          <td>Not yet evaluated in any CDP MarketScape</td>
+          <td>Strong developer community, Gartner Peer Insights</td>
+          <td>Gartner-only strategy — entered MQ directly as Leader. No Forrester/IDC presence yet.</td>
+        </tr>
+        <tr>
+          <td><strong>Oracle</strong></td>
+          <td>MQ Visionary (2025) → Leader (2026)</td>
+          <td>B2B Wave Leader (Q3 2025)</td>
+          <td>Not yet evaluated in CDP MarketScape</td>
+          <td>—</td>
+          <td>Forrester B2B Wave Leader. Strong B2B positioning.</td>
+        </tr>
+        <tr>
+          <td><strong>Amperity</strong></td>
+          <td>MQ Niche (2024, 2025, 2026)</td>
+          <td>B2C Wave Strong Performer (Q3 2024)</td>
+          <td>Included in B2C MarketScape. Retail MarketScape Leader (2025) — cited for patented identity resolution.</td>
+          <td>—</td>
+          <td>IDC Retail MarketScape — Leader. Identity resolution differentiator.</td>
+        </tr>
+        <tr>
+          <td><strong>BlueConic</strong></td>
+          <td>MQ Niche (2024, 2025, 2026)</td>
+          <td>B2C Wave Strong Performer (Q3 2024)</td>
+          <td>Included in B2C MarketScape. Included in Retail MarketScape.</td>
+          <td>—</td>
+          <td>Consistent Niche/Strong Performer. Broad coverage but no Leader positions.</td>
+        </tr>
+        <tr>
+          <td><strong>Twilio Segment</strong></td>
+          <td>MQ Niche (2024, 2025, 2026). Engage Premier sunset announced Jun 2025.</td>
+          <td>B2C Wave Strong Performer (Q3 2024)</td>
+          <td>Included in B2C MarketScape.</td>
+          <td>Strong developer community, G2</td>
+          <td>Future uncertain. Gartner flagged standalone CDP innovation concerns.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-block green">
+    <strong>Opportunity window:</strong> 3 major independents acquired. 9+ vendors dropped from MQ in 2 years. Gartner actively seeks vendors representing the "agentification" trend. If your CDP is AI-native, composable, or warehouse-native — this is the ideal time to brief. Your pitch must explicitly address the platformization vs. agentification divide and position clearly on one side.
+  </div>
+</div>
+
+<!-- TAB: 5 SURGICAL PLANS -->
+<div class="section" id="plans">
+  <h2 class="section-title">5 Surgical Engagement Plans</h2>
+  <p class="section-desc">Each tailored to the firm's culture, CDP evaluation focus, and process quirks. Click to expand.</p>
+
+  <div class="plan-card"><div class="plan-header" onclick="togglePlan(this)"><div class="plan-number">01</div><div class="plan-meta"><div class="plan-firm">Gartner</div><div class="plan-tagline">Enterprise Gatekeeper — Play for CDP Magic Quadrant inclusion</div></div><span class="plan-arrow">▾</span></div>
+  <div class="plan-body"><div class="plan-body-inner">
+    <div class="plan-section-title">Why Gartner First</div>
+    <p>CDP MQ now in 3rd edition (Jan 2026). 70% of Gartner revenue from enterprise buyers using MQs. Absence = losing deals before sales conversations. 23K+ vendor briefings/yr. Audio recorded and shared among analysts. Gartner's startup channel works with pre-revenue to Series C companies.</p>
+    <div class="plan-section-title">Target Analysts</div>
+    <p><strong>Lizzy Foo Kune, Rachel Dooley, Benjamin Bloom, Audrey Brosnan, Suzanne White.</strong></p>
+    <div class="plan-section-title">CDP Request Strategy</div>
+    <ul>
+      <li>Submit via gartner.com/en/contact/vendor-briefings — draft in doc first (hidden 500-char limit)</li>
+      <li>Reference 2026 MQ themes: "The platformization vs. agentification split aligns with our approach to [X]…"</li>
+      <li>Mention the gap: "With 4 vendors dropping from the 2026 MQ, our [composable/AI-native] approach fills a critical segment gap…"</li>
+      <li>Ask for 45 min by offering a brief demo of AI/identity resolution capabilities</li>
+    </ul>
+    <div class="plan-section-title">Deck Tailoring</div>
+    <ul>
+      <li><strong>Lead with:</strong> ARR trajectory, enterprise customer count, NRR, funding, security posture — Gartner evaluates "Ability to Execute" first</li>
+      <li><strong>AI is critical:</strong> 72% of Gartner's tech CEO clients believe Agentic AI will deliver personalized experiences. Lead with AI capabilities</li>
+      <li>Address the 15 evaluation criteria: data collection, identity resolution, segmentation, AI/ML, activation, privacy, real-time processing, composability</li>
+      <li>Drive Peer Insights reviews before briefing (800K+ reviews, analysts check them)</li>
+      <li>Never cite Forrester/IDC data</li>
+    </ul>
+    <div class="plan-section-title">Path to MQ</div>
+    <p>First briefing → quarterly updates → Cool Vendor → Landscape → MQ evaluation. Hightouch proved new entrants can break through directly as Leader. Expect 12–18 months. MQ evaluates with 15 weighted criteria from quantitative data, customer feedback, and deep research.</p>
+  </div></div></div>
+
+  <div class="plan-card"><div class="plan-header" onclick="togglePlan(this)"><div class="plan-number">02</div><div class="plan-meta"><div class="plan-firm">Forrester</div><div class="plan-tagline">Product Evaluator — Play for B2B CDP Wave positioning</div></div><span class="plan-arrow">▾</span></div>
+  <div class="plan-body"><div class="plan-body-inner">
+    <div class="plan-section-title">Why Forrester</div>
+    <p>Separate Waves for B2C (Q3 2025, 29 criteria) and B2B (Q3 2025, 11 vendors, 26 criteria). If you're a B2B SaaS CDP, the B2B Wave is your primary target. Must be in Landscape report first. More product-focused. Transparent scoring.</p>
+    <div class="plan-section-title">CDP Request Strategy</div>
+    <ul>
+      <li>Submit via forrester.com/help/analyst-briefing — specify B2B or B2C focus</li>
+      <li>Reference B2B Wave: "We solve B2B data challenges across the revenue waterfall…"</li>
+      <li>Responds within 5 business days, tells you why if declined</li>
+      <li>Share deck at least 48 hours before (explicitly required)</li>
+    </ul>
+    <div class="plan-section-title">Deck Tailoring</div>
+    <ul>
+      <li>Lead with product capabilities, technical innovation, customer outcomes</li>
+      <li>Share your POV on where the CDP market is headed — Forrester analysts appreciate intellectual engagement</li>
+      <li>Forrester sometimes allows brief Q&A on market trends (not about your standing)</li>
+    </ul>
+    <div class="plan-section-title">Wave Strategy</div>
+    <ul>
+      <li>Landscape inclusion prerequisite. Wave takes ~3 months start to finish</li>
+      <li>At Wave start, you receive draft questionnaire — <strong>shape criteria by suggesting where you differentiate</strong></li>
+      <li>Prepare 3–5 referenceable customers. Oracle was B2B Wave Leader (2025) — study their positioning</li>
+      <li>Consider Forrester's paid white papers/webinars as relationship builders</li>
+    </ul>
+  </div></div></div>
+
+  <div class="plan-card"><div class="plan-header" onclick="togglePlan(this)"><div class="plan-number">03</div><div class="plan-meta"><div class="plan-firm">IDC</div><div class="plan-tagline">Data Authority — Play for MarketScape across B2C, B2B, and Retail</div></div><span class="plan-arrow">▾</span></div>
+  <div class="plan-body"><div class="plan-body-inner">
+    <div class="plan-section-title">Why IDC</div>
+    <p>Three separate CDP MarketScapes: B2C (18 vendors — largest CDP evaluation by count), B2B, and Retail. Broadest evaluation surface. Lead analyst: <strong>Tapan Patel</strong>. Retail: <strong>Ornella Urso</strong>. IDC values quantitative rigor and market sizing data.</p>
+    <div class="plan-section-title">Deck Tailoring</div>
+    <ul>
+      <li>Lead with hard numbers: ARR, growth rate, customer count by segment, deal sizes, retention, NRR, TAM with share estimate</li>
+      <li>Clear customer segmentation by industry, size, and geography</li>
+      <li>Offer to contribute anonymized data for their market sizing models</li>
+      <li>Highlight AI: IDC explicitly evaluates predictive analytics, GenAI, lead scoring, journey optimization</li>
+    </ul>
+    <div class="plan-section-title">MarketScape Strategy</div>
+    <ul>
+      <li>Target B2C, B2B, Retail, or all three depending on your focus</li>
+      <li>Uniphore/ActionIQ got highest capabilities score in B2C MarketScape — study their positioning</li>
+      <li>Amperity named Leader in Retail MarketScape for patented identity resolution</li>
+      <li>Ask about colleague analysts after briefing — IDC analysts cross-refer internally</li>
+    </ul>
+  </div></div></div>
+
+  <div class="plan-card"><div class="plan-header" onclick="togglePlan(this)"><div class="plan-number">04</div><div class="plan-meta"><div class="plan-firm">Constellation Research</div><div class="plan-tagline">Disruption Amplifier — Ideal first briefing for practice & validation</div></div><span class="plan-arrow">▾</span></div>
+  <div class="plan-body"><div class="plan-body-inner">
+    <div class="plan-section-title">Why Start Here</div>
+    <p>1–3 week lead time = completed before any other firm responds. Conversational format gives real-time market intelligence. Innovation-obsessed, startup-friendly. If impressed, analysts may feature you in trend reports larger firms read.</p>
+    <div class="plan-section-title">CDP Approach</div>
+    <ul>
+      <li>Engage analysts on social media first</li>
+      <li>Lead with disruption: composable? Warehouse-native? AI-first?</li>
+      <li>Frame against SaaS fatigue: "Our CDP reduces tool sprawl, delivers value without platform lock-in"</li>
+      <li>Come prepared with market trend questions — it's genuinely conversational</li>
+      <li>Target SuperNova Awards (nominate customers) and ShortList evaluations</li>
+    </ul>
+  </div></div></div>
+
+  <div class="plan-card"><div class="plan-header" onclick="togglePlan(this)"><div class="plan-number">05</div><div class="plan-meta"><div class="plan-firm">Everest Group</div><div class="plan-tagline">Operations Expert — Play for PEAK Matrix if you touch data operations</div></div><span class="plan-arrow">▾</span></div>
+  <div class="plan-body"><div class="plan-body-inner">
+    <div class="plan-section-title">Why Everest</div>
+    <p>Most relevant if your CDP extends beyond marketing into data operations, automation, or shared services. No dedicated CDP PEAK Matrix yet — expanding coverage creates first-mover advantage.</p>
+    <div class="plan-section-title">CDP Approach</div>
+    <ul>
+      <li>Lead with operational impact: ROI, efficiency gains, implementation speed, TCO</li>
+      <li>Before/after operational metrics from enterprise deployments</li>
+      <li>Services ecosystem and partner strategy</li>
+      <li>Attend Everest Elevate conference (annual, Dallas) for in-person relationships</li>
+      <li>Differentiates you from competitors who only have Tier 1 coverage — adds a unique analyst endorsement</li>
+    </ul>
+  </div></div></div>
+</div>
+
+</div>
+<div class="footer"><div class="container">Research from: Gartner MQ for CDPs 2025 & 2026, Forrester Wave B2C Q3 2025 & B2B Q3 2025, IDC MarketScape B2C/B2B 2024-2025 & Retail 2025, official Gartner & Forrester briefing pages, IIAR best practices, Insight Partners AR guide, CX Today analysis, UpRightAR briefing guide, practitioner insights. Gartner proprietary data sourced from Gartner for Syntasa sales deck (Apr 2026). All stats, URLs, and data cross-checked Apr 2026.</div></div>
+
+<script>
+document.querySelectorAll('.nav-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active');window.scrollTo({top:document.querySelector('.nav-bar').offsetTop,behavior:'smooth'});});});
+document.querySelectorAll('.accordion-header').forEach(h=>{h.addEventListener('click',()=>{const i=h.parentElement,c=i.querySelector('.accordion-content');i.classList.toggle('open');c.style.maxHeight=i.classList.contains('open')?c.scrollHeight+'px':'0';});});
+function togglePlan(h){const c=h.parentElement,b=c.querySelector('.plan-body');c.classList.toggle('open');b.style.maxHeight=c.classList.contains('open')?b.scrollHeight+'px':'0';}
+</script>
+</body>
+</html>
